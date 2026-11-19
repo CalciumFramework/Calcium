@@ -153,5 +153,11 @@ namespace Calcium.Text
 		{
 			return string.IsNullOrEmpty(text);
 		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static string Truncate(this string value, int maxLength)
+		{
+			return value.Length <= maxLength ? value : value.Substring(0, maxLength);
+		}
 	}
 }
