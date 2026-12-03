@@ -16,6 +16,10 @@ namespace Calcium
 {
 	public static partial class RequireArg
 	{
+/* Nullable flow analysis cannot track the aggregated validation.
+	Optional arguments are validated when their argument expressions
+	are supplied. */
+#pragma warning disable CS8777
 		/// <summary>
 		/// Throws an exception if any of the specified values are null.
 		/// </summary>
@@ -159,6 +163,7 @@ namespace Calcium
 					+ FormatCallerParts(memberName, filePath, lineNumber));
 			}
 		}
+#pragma warning restore CS8777
 
 		static void AddNullArgumentName(ref StringBuilder? nulls,
 										object? value,
